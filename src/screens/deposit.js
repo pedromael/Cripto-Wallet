@@ -1,58 +1,98 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, TextInput, Image } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import styles from "../styles/profile"; // Importando os estilos
+import NoticeModal from "../components/NoticeModal";
+import { coins } from "../data/wallet";
+import styles from "../styles/transaction";
 
 export default function DepositScreen() {
-    const navigation = useNavigation();
-    const [selectedCrypto, setSelectedCrypto] = useState("BTC");
-    const walletAddresses = {
-    BTC: "1FfmbHfnpaZjKFvyi1okTjJJusN455paPH",
-    ETH: "0xAb5801a7D398351b8bE11C439e05C5b3259aeC9B",
-    SOL: "3Jn1dTza6oVgj1FvM5i76XyzqP2eQ2m5H7kA4L",
-  };
+  const navigation = useNavigation();
+  const [selectedCrypto, setSelectedCrypto] = useState(coins[0].symbol);
+  const [noticeVisible, setNoticeVisible] = useState(false);
+  const selectedCoin = coins.find((coin) => coin.symbol === selectedCrypto);
 
   return (
-    <View style={styles.container}>
-      {/* Título */}
-      <Text style={styles.title}>Depósito de Criptomoeda</Text>
-
-      {/* Seleção de Criptomoeda */}
-      <View style={styles.cryptoSelector}>
-        {["BTC", "ETH", "SOL"].map((crypto) => (
-          <TouchableOpacity
-            key={crypto}
-            style={[
-              styles.cryptoButton,
-              selectedCrypto === crypto && styles.selectedCrypto,
-            ]}
-            onPress={() => setSelectedCrypto(crypto)}
+    <>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Voltar"
+            onPress={() => navigation.goBack()}
+            style={styles.backButton}
           >
-            <Text style={styles.cryptoText}>{crypto}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+            <Text style={styles.backText}>‹</Text>
+          </Pressable>
+          <Text style={styles.headerTitle}>Receber cripto</Text>
+          <View style={styles.headerSpacer} />
+        </View>
 
-      {/* QR Code Simulado */}
-      <Image
-        source={{ uri: "https://chart.googleapis.com/chart?chs=150x150&cht=qr&chl=" + walletAddresses[selectedCrypto] }}
-        style={styles.qrCode}
+        <Text style={styles.intro}>
+          Escolha um ativo para ver um endereço de carteira de exemplo.
+        </Text>
+
+        <Text style={styles.fieldLabel}>ATIVO</Text>
+        <View style={styles.cryptoSelector}>
+          {coins.map((coin) => (
+            <Pressable
+              key={coin.id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: selectedCrypto === coin.symbol }}
+              style={[
+                styles.cryptoButton,
+                selectedCrypto === coin.symbol && styles.cryptoButtonSelected,
+              ]}
+              onPress={() => setSelectedCrypto(coin.symbol)}
+            >
+              <Text
+                style={[
+                  styles.cryptoButtonText,
+                  selectedCrypto === coin.symbol && styles.cryptoButtonTextSelected,
+                ]}
+              >
+                {coin.symbol}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <View style={styles.addressCard}>
+          <Text style={styles.addressLabel}>
+            ENDEREÇO DE DEMONSTRAÇÃO · {selectedCoin.symbol}
+          </Text>
+          <Text selectable style={styles.addressValue}>
+            {selectedCoin.address}
+          </Text>
+          <Text style={styles.addressHint}>Toque e segure para selecionar o texto.</Text>
+        </View>
+
+        <View style={styles.warningCard}>
+          <Text style={styles.warningTitle}>Não envie ativos para este endereço</Text>
+          <Text style={styles.warningText}>
+            Este protótipo não controla carteiras nem detecta depósitos. O endereço acima é inválido
+            para transferências reais.
+          </Text>
+        </View>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setNoticeVisible(true)}
+          style={styles.primaryButton}
+        >
+          <Text style={styles.primaryButtonText}>Entendi</Text>
+        </Pressable>
+      </ScrollView>
+      <NoticeModal
+        visible={noticeVisible}
+        title="Modo de demonstração"
+        message="Nenhum depósito foi iniciado. Este endereço é fictício e não deve receber criptomoedas."
+        onClose={() => setNoticeVisible(false)}
       />
-
-      {/* Endereço da Carteira */}
-      <Text style={styles.walletLabel}>Endereço da Carteira</Text>
-      <View style={styles.walletContainer}>
-        <TextInput style={styles.walletText} value={walletAddresses[selectedCrypto]} editable={false} />
-        <TouchableOpacity onPress={() => alert("Endereço copiado!")}>
-          <Ionicons name="copy-outline" size={24} color="#ffcc00" />
-        </TouchableOpacity>
-      </View>
-
-      {/* Botão de Confirmação */}
-      <TouchableOpacity style={styles.confirmButton}>
-        <Text style={styles.confirmText}>Confirmar Depósito</Text>
-      </TouchableOpacity>
-    </View>
+    </>
   );
 }

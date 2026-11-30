@@ -1,199 +1,175 @@
-import { StyleSheet, Dimensions } from "react-native";
-
-const { width } = Dimensions.get("window");
+import { StyleSheet } from "react-native";
+import { colors } from "./theme";
 
 export default StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    backgroundColor: "#121212",
-    padding: 10,
-    alignItems: "center",
+    backgroundColor: colors.background,
   },
-
-  /* ================== PERFIL ================== */
-  profileHeader: {
-    alignItems: "center",
-    marginBottom: 20,
+  content: {
+    flexGrow: 1,
+    width: "100%",
+    maxWidth: 560,
+    alignSelf: "center",
+    paddingHorizontal: 22,
+    paddingTop: 18,
+    paddingBottom: 36,
   },
-  username: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#fff",
-    marginTop: 10,
-  },
-  balanceContainer: {
-    backgroundColor: "#1e1e1e",
-    padding: 10,
-    alignItems: "center",
-    margin: 5,
-    marginBottom: 15,
-    marginTop: 30,
-  },
-  viewNotific: {
-    borderRadius: 50,
-    justifyContent: "center",
-    backgroundColor: "none",
-  },
-  balanceLabel: {
-    color: "#bbb",
-    fontSize: 16,
-  },
-  balanceAmount: {
-    fontSize: 23,
-    fontWeight: "bold",
-    color: "#ffcc00",
-  },
-  assetItem: {
+  header: {
+    minHeight: 48,
     flexDirection: "row",
     alignItems: "center",
-    padding: 15,
-    backgroundColor: "#1e1e1e",
-    marginVertical: 5,
-    minWidth: "100%",
-    borderRadius: 10,
-    elevation: 3,
+    justifyContent: "space-between",
+    marginBottom: 22,
   },
-  coinImage: {
+  backButton: {
+    width: 42,
+    height: 42,
+    alignItems: "flex-start",
+    justifyContent: "center",
+  },
+  backText: {
+    color: colors.text,
+    fontSize: 34,
+    lineHeight: 38,
+  },
+  headerTitle: {
+    color: colors.text,
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  headerSpacer: {
+    width: 42,
+  },
+  summaryCard: {
+    backgroundColor: colors.surfaceRaised,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 22,
+    marginBottom: 16,
+  },
+  summaryLabel: {
+    color: colors.muted,
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 1,
+  },
+  summaryAmount: {
+    color: colors.text,
+    fontSize: 31,
+    fontWeight: "700",
+    marginTop: 11,
+  },
+  summaryCaption: {
+    color: colors.muted,
+    fontSize: 12,
+    marginTop: 5,
+  },
+  actionRow: {
+    flexDirection: "row",
+    marginBottom: 28,
+  },
+  actionButton: {
+    flex: 1,
+    minHeight: 48,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.accent,
+    marginRight: 6,
+  },
+  actionButtonText: {
+    color: colors.accentText,
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  actionButtonSecondary: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginRight: 0,
+    marginLeft: 6,
+  },
+  actionButtonSecondaryText: {
+    color: colors.text,
+  },
+  sectionTitle: {
+    color: colors.text,
+    fontSize: 18,
+    fontWeight: "700",
+    marginBottom: 13,
+  },
+  assetList: {
+    marginBottom: 16,
+  },
+  assetCard: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 17,
+    padding: 15,
+    marginBottom: 10,
+  },
+  assetTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  assetIdentity: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  coinAvatar: {
     width: 40,
     height: 40,
-    marginRight: 10,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 11,
+  },
+  coinInitial: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "800",
   },
   assetName: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#ffcc00",
+    color: colors.text,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  assetSymbol: {
+    color: colors.muted,
+    fontSize: 12,
+    marginTop: 4,
+  },
+  assetValue: {
+    color: colors.text,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  assetDivider: {
+    height: 1,
+    backgroundColor: colors.border,
+    marginVertical: 13,
+  },
+  assetBottomRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   assetBalance: {
-    fontSize: 14,
-    color: "#555",
+    color: colors.muted,
+    fontSize: 12,
   },
   assetPrice: {
-    fontSize: 14,
-    color: "#fff",
-    fontWeight: "bold",
+    color: colors.muted,
+    fontSize: 11,
   },
-
-  /* ================== DEPÓSITO & SAQUE ================== */
-  title: {
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#fff",
-    marginBottom: 20,
-  },
-  cryptoSelector: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    width: "100%",
-    marginBottom: 20,
-  },
-  cryptoButton: {
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    backgroundColor: "#1e1e1e",
-    borderRadius: 10,
-  },
-  selectedCrypto: {
-    backgroundColor: "#ffcc00",
-  },
-  cryptoText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-
-  /* ================== CAMPOS DE INPUT ================== */
-  label: {
-    color: "#bbb",
-    fontSize: 16,
-    marginBottom: 5,
-    alignSelf: "flex-start",
-  },
-  inputContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#1e1e1e",
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    width: "100%",
-    marginBottom: 15,
-  },
-  input: {
-    flex: 1,
-    color: "#fff",
-    fontSize: 14,
-  },
-  currency: {
-    color: "#ffcc00",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-
-  /* ================== QR CODE (DEPÓSITO) ================== */
-  qrCode: {
-    width: 150,
-    height: 150,
-    marginVertical: 20,
-  },
-  walletLabel: {
-    color: "#bbb",
-    fontSize: 16,
-    marginBottom: 5,
-  },
-  walletContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#1e1e1e",
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    width: "100%",
-  },
-  walletText: {
-    flex: 1,
-    color: "#fff",
-    fontSize: 14,
-  },
-
-  /* ================== BOTÕES ================== */
-  actionButtons: {
-    flexDirection: "row",
-    width: "100%",
-    padding: 0,
-    margin: 0,
-    justifyContent: "space-between",
-    marginTop: 20,
-    flexWrap: "wrap", // Empilha se necessário
-  },
-  button: {
-    backgroundColor: "#ffcc00",
-    paddingVertical: width < 400 ? 10 : 12,
-    paddingHorizontal: width < 400 ? 15 : 25,
-    borderRadius: 8,
-    alignItems: "center",
-    flexDirection: "row",
-    minWidth: width < 400 ? "20%" : "30%",
-    justifyContent: "center",
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#121212",
-    marginLeft: 8,
-    display: width < 400 ? "none" : "flex", // Esconde texto em telas pequenas
-  },
-  confirmButton: {
-    marginTop: 20,
-    backgroundColor: "#ffcc00",
-    paddingVertical: width < 400 ? 10 : 12,
-    paddingHorizontal: width < 400 ? 20 : 25,
-    borderRadius: 10,
-    width: "100%",
-    alignItems: "center",
-  },
-  confirmText: {
-    fontSize: width < 400 ? 14 : 16,
-    fontWeight: "bold",
-    color: "#121212",
+  disclaimer: {
+    color: colors.muted,
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 2,
   },
 });
